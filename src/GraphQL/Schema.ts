@@ -16,10 +16,19 @@ export const schema = buildSchema(`
     Name: String!
   }
 
+  type EventDaySchedule {
+    EventDate: String!
+    EventStartTime: String!
+    EventEndTime: String!
+  }
+
   type CalendarEvent {
     EventEntry: Int
     EventStartDate: String!
     EventEndDate: String!
+    EventStartTime: String!
+    EventEndTime: String!
+    EventDays: [EventDaySchedule!]
     Consultant: Consultant!
     EventType: EventType!
   }
@@ -34,10 +43,19 @@ export const schema = buildSchema(`
     Name: String
   }
 
+  input EventDayScheduleInput {
+    EventDate: String!
+    EventStartTime: String!
+    EventEndTime: String!
+  }
+
   input CalendarEventInput {
     EventEntry: Int
     EventStartDate: String!
     EventEndDate: String!
+    EventStartTime: String!
+    EventEndTime: String!
+    EventDays: [EventDayScheduleInput!]
     Consultant: ConsultantInput!
     EventType: EventTypeInput!
   }
@@ -71,21 +89,21 @@ export const root = {
   },
   createEvent: async (args: { event: CalendarEvent }, context: { socketServer: SocketServer }) => {
     const { event } = args;
-    await controller.create(event);
+    const createdEvent = await controller.create(event);
     const allEvents = await controller.getAll();
     if (context.socketServer) {
       context.socketServer.broadcastSync(allEvents);
     }
-    return event;
+    return createdEvent;
   },
   updateEvent: async (args: { event: CalendarEvent }, context: { socketServer: SocketServer }) => {
     const { event } = args;
-    await controller.update(event);
+    const updatedEvent = await controller.update(event);
     const allEvents = await controller.getAll();
     if (context.socketServer) {
       context.socketServer.broadcastSync(allEvents);
     }
-    return event;
+    return updatedEvent;
   },
   deleteEvent: async (args: { event: CalendarEvent }, context: { socketServer: SocketServer }) => {
     const { event } = args;
