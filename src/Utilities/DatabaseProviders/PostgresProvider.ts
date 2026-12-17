@@ -9,8 +9,8 @@ export class PostgresProvider implements IDatabaseProvider {
         if (!this.pool) {
             this.pool = new Pool({
                 host: process.env.DB_SERVER || 'localhost',
-                user: process.env.DB_USER || 'sa',
-                password: process.env.DB_PASSWORD || 'B1Admin*',
+                user: process.env.DB_USER || '',
+                password: process.env.DB_PASSWORD || '',
                 database: process.env.DB_NAME || 'SoluoneCalendar',
                 port: process.env.DB_PORT ? parseInt(process.env.DB_PORT) : 5432
             });

@@ -1,11 +1,12 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import { createHandler } from 'graphql-http/lib/use/express';
 import SocketServer from './src/Utilities/SocketServer';
 import { schema, root } from './src/GraphQL/Schema';
 
-const EXPRESS_PORT = 9090;
-const SOCKET_PORT = 9091;
+const EXPRESS_PORT = Number(process.env.EXPRESS_PORT || 9090);
+const SOCKET_PORT = Number(process.env.SOCKET_PORT || 9091);
 
 // Initialize WebSocket server (only for broadcasting sync messages)
 const socketServer = new SocketServer(SOCKET_PORT);

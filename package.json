@@ -19,7 +19,6 @@
   "author": "Abraham David Rodriguez Martinez",
   "license": "MIT",
   "dependencies": {
-    "calendar-websocket-server": "file:",
     "cors": "^2.8.6",
     "dotenv": "^16.5.0",
     "express": "^5.2.1",

@@ -7,8 +7,8 @@ export class MssqlProvider implements IDatabaseProvider {
 
     public async Connect(): Promise<ConnectionPool> {
         const config: sql.config = {
-            user: process.env.DB_USER || "sa",
-            password: process.env.DB_PASSWORD || "B1Admin*",
+            user: process.env.DB_USER || "",
+            password: process.env.DB_PASSWORD || "",
             database: process.env.DB_NAME || "SoluoneCalendar",
             server: process.env.DB_SERVER || "localhost",
             options: {
